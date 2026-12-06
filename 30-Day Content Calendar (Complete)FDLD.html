@@ -1,0 +1,223 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>30-Day Content Calendar (Complete)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single column, form on top, then 4 themed weeks as day cards. */
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --fg:#16211C; --muted:#5B6B63; --line:#D9E0DB;
+  --accent:#0F766E; --accent-fg:#FFFFFF; --warm:#C77D0A; --soft:#E3F1EE; color-scheme:light;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1613; --surface:#18221E; --fg:#E8EFEB; --muted:#9BAAA2; --line:#2A3832;
+  --accent:#3FBFB0; --accent-fg:#0B1410; --warm:#E9B050; --soft:#1B2F2B; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0F1613; --surface:#18221E; --fg:#E8EFEB; --muted:#9BAAA2; --line:#2A3832;
+  --accent:#3FBFB0; --accent-fg:#0B1410; --warm:#E9B050; --soft:#1B2F2B; color-scheme:dark;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto;min-width:0}
+h1{font-family:var(--font-display);font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.05;margin:0 0 10px;text-wrap:balance;letter-spacing:-.02em}
+h2{font-family:var(--font-display);font-size:1.25rem;margin:0}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 24px}
+form{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;min-width:0}
+input,select{font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:6px;padding:10px 16px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg)}
+button.ghost{background:transparent;color:var(--accent)}
+button.small{padding:5px 10px;font-size:.8rem}
+.bar{display:flex;gap:14px;align-items:center;margin:28px 0 8px;flex-wrap:wrap}
+.track{flex:1;min-width:140px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.week{margin-top:30px}
+.whead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--fg);padding-bottom:8px;margin-bottom:12px}
+.wtag{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--warm);font-weight:600}
+.wdesc{color:var(--muted);font-size:.9rem}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.day.done{opacity:.55}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dnum{font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums}
+.ddate{color:var(--muted);font-size:.8rem}
+.fmt{display:inline-block;background:var(--soft);color:var(--accent);font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:99px;width:max-content}
+.day h3{margin:0;font-size:1rem;line-height:1.3}
+.hook{margin:0;color:var(--muted);font-size:.9rem}
+.cta{margin:0;font-size:.85rem}
+.cta b{color:var(--warm)}
+.row{display:flex;gap:8px;margin-top:auto;padding-top:6px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:.8rem;text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
+.chk input{width:auto}
+.pro-badge{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;background:var(--warm);color:var(--bg);padding:2px 8px;border-radius:99px;align-self:center}
+.hint{font-size:.82rem;color:var(--muted);margin:0}
+.locked-day{border:1px dashed var(--line);border-radius:8px;padding:14px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:8px;background:var(--surface)}
+.rest{border:1px dashed var(--line);border-radius:8px;padding:12px 14px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:8px}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>30-Day Content Calendar</h1>
+  <p class="lead">Don't know what to post? Describe your niche, pick your platform and get 30 days of ready-to-shoot ideas: format, hook and call to action for every day.</p>
+
+  <form id="f">
+    <label for="niche">Your niche<input id="niche" value="thumbnail design" required></label>
+    <label for="aud">Your audience<input id="aud" value="young YouTube creators" required></label>
+    <label for="plat">Platform
+      <select id="plat"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>LinkedIn</option><option>YouTube Shorts</option></select></label>
+    <label for="goal">Goal
+      <select id="goal"><option value="audience">Gain followers</option><option value="vente">Sell an offer</option><option value="confiance">Build trust</option></select></label>
+    <label for="freq">Posts per week
+      <select id="freq"><option value="3">3 (Mon, Wed, Fri)</option><option value="5" selected>5 (Mon to Fri)</option><option value="7">7 (every day)</option></select></label>
+    <label for="start">Start date<input type="date" id="start"></label>
+    <div class="actions">
+      <button type="submit">Generate my calendar</button>
+      <button type="button" class="ghost" id="copyAll">Copy the plan</button>
+      <span class="count" id="msg" role="status"></span>
+    </div>
+  </form>
+
+  <div class="bar"><h2>My plan</h2><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="prog"></span></div>
+  <div id="out"></div>
+  <div id="lockbox"></div>
+  <p class="hint" style="margin-top:36px">© DigiCreat · Personal use only. Sharing and reselling this file are prohibited.</p>
+</div>
+
+<script>
+(function(){
+var WEEKS=[
+ {tag:"Week 1",name:"Attract",desc:"Talk about your audience's problems so they can find you.",items:[
+  ["edu","3 mistakes {a} make in {n}","If you do this, you're losing time and views."],
+  ["interact","Poll: your biggest struggle in {n}?","Answer in the comments, I'll pick this week's topic."],
+  ["edu","Myth or fact about {n}","You've been lied to about this from the start."],
+  ["story","Why I got started in {n}","There was a moment when everything changed for me."],
+  ["edu","The free tool I use for {n}","Zero budget, pro results."],
+  ["proof","Before / after: a result in {n}","See the difference in a few seconds."],
+  ["interact","Ask me anything about {n}","I answer every question in stories or in the comments."]]},
+ {tag:"Week 2",name:"Prove",desc:"Show what you can do with genuinely useful content.",items:[
+  ["edu","Step-by-step tutorial: your first result in {n}","Follow these steps, it takes 10 minutes."],
+  ["edu","{n} checklist to save","Keep it so you never forget a step."],
+  ["proof","Case study: how I helped {a}","Here's the starting problem and what we changed."],
+  ["edu","FAQ: the 5 questions I get about {n}","Number 3 surprises everyone."],
+  ["edu","Mistake #1 to avoid in {n}","Fix this before you publish your next piece of content."],
+  ["edu","Free resource for {a}","I'm giving you what I wish I'd had at the start."],
+  ["edu","Comparison: two ways to do {n}","Which one is best for you?"]]},
+ {tag:"Week 3",name:"Connect",desc:"Show behind the scenes to build a human connection.",items:[
+  ["story","A day behind the scenes of {n}","This is what it's really like."],
+  ["story","The failure that taught me the most in {n}","Nobody talks about it, so I will."],
+  ["story","The 3 values that guide my work","They explain why I say no to some projects."],
+  ["story","My creative routine in {n}","My setup, simple and realistic."],
+  ["interact","Introduce yourself: who are you in {n}?","I read every answer."],
+  ["story","A quote that keeps me going in {n}","Keep it for when you doubt yourself."],
+  ["interact","I answer your comments","The best questions of the week."]]},
+ {tag:"Week 4",name:"Convert",desc:"Offer your product to those who already trust you.",items:[
+  ["offer","Introducing my offer for {a}","Here's exactly what you get."],
+  ["proof","Client testimonial: the result they got","Read what they said after we worked together."],
+  ["offer","Objection: \"it's too expensive / not for me\"","I answer this question honestly."],
+  ["offer","Live demo of my offer","See how it works from the inside."],
+  ["offer","Limited-time offer","It ends soon, here are the details."],
+  ["interact","Pre-purchase FAQ","All the answers before you decide."],
+  ["offer","Last call","This is your last chance to get this offer."]]}
+];
+var BILAN=[["story","Monthly review: what worked","Numbers, lessons and surprises."],["interact","Next month: what do you want to see?","Vote for the topics you want."]];
+var FMT={
+ "Instagram":{edu:"Carousel",interact:"Poll story",story:"Reel",proof:"Before/after carousel",offer:"Reel + story"},
+ "TikTok":{edu:"30 s video",interact:"Question video",story:"Face-to-camera video",proof:"Before/after video",offer:"Demo video"},
+ "Facebook":{edu:"Post + visual",interact:"Poll",story:"Text + photo",proof:"Before/after photo",offer:"Post + link"},
+ "LinkedIn":{edu:"Text post",interact:"Poll",story:"Story post",proof:"Case study",offer:"Post + CTA"},
+ "YouTube Shorts":{edu:"45 s Short",interact:"Answer Short",story:"Face-to-camera Short",proof:"Before/after Short",offer:"Demo Short"}
+};
+var CTA={audience:"Follow so you don't miss what's next.",vente:"Write \"INFO\" in a direct message.",confiance:"Save this post for later."};
+var KEY="cal30-en-done-v1";
+var FREE_WEEKS=1;
+var isPro=true;
+var plan=[];
+
+function nextMonday(){var d=new Date();var add=(8-d.getDay())%7||7;d.setDate(d.getDate()+add);return d}
+function iso(d){var m=String(d.getMonth()+1).padStart(2,"0"),j=String(d.getDate()).padStart(2,"0");return d.getFullYear()+"-"+m+"-"+j}
+function fill(s,n,a){return s.replace(/\{n\}/g,n).replace(/\{a\}/g,a)}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function dayText(p){return "Day "+p.n+" ("+p.date+") — "+p.fmt+"\n"+p.title+"\nHook: "+p.hook+"\nCall to action: "+p.cta}
+function copy(t,btn){
+  var done=function(){var o=btn.textContent;btn.textContent="Copied";setTimeout(function(){btn.textContent=o},1400)};
+  try{navigator.clipboard.writeText(t).then(done,function(){fallback(t,done)})}catch(e){fallback(t,done)}
+}
+function fallback(t,done){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){}ta.remove()}
+
+function build(){
+  var n=document.getElementById("niche").value.trim()||"your niche";
+  var a=document.getElementById("aud").value.trim()||"your audience";
+  var pl=document.getElementById("plat").value;
+  var goal=document.getElementById("goal").value;
+  var freq=+document.getElementById("freq").value;
+  var sv=document.getElementById("start").value;
+  var start=sv?new Date(sv+"T12:00:00"):nextMonday();
+  var pattern={3:[0,2,4],5:[0,1,2,3,4],7:[0,1,2,3,4,5,6]}[freq];
+  var fm=new Intl.DateTimeFormat("en-US",{weekday:"short",day:"numeric",month:"short"});
+  plan=[];
+  for(var i=0;i<30;i++){
+    var w=Math.floor(i/7),k=i%7,d=new Date(start);d.setDate(d.getDate()+i);
+    var post=(w<4&&pattern.indexOf(k)>-1)||(w>=4&&i-28<2&&pattern.indexOf(i-28)>-1);
+    var it=w<4?WEEKS[w].items[k]:BILAN[i-28];
+    var p={n:i+1,week:Math.min(w,4),date:fm.format(d),post:post};
+    if(post){p.type=it[0];p.fmt=FMT[pl][it[0]];p.title=fill(it[1],n,a);p.hook=fill(it[2],n,a);
+      p.cta=it[0]==="offer"?CTA.vente:CTA[goal]}
+    plan.push(p);
+  }
+  render();
+}
+function render(){
+  var done=load(),out=document.getElementById("out");out.innerHTML="";
+  var totalPosts=plan.filter(function(p){return p.post&&(isPro||p.week<FREE_WEEKS)}).length;
+  for(var w=0;w<5;w++){
+    var days=plan.filter(function(p){return p.week===w});if(!days.length)continue;
+    var sec=document.createElement("section");sec.className="week";
+    var meta=w<4?WEEKS[w]:{tag:"Days 29-30",name:"Review",desc:"Take stock and prepare what's next."};
+    var locked=!isPro&&w>=FREE_WEEKS;
+    sec.innerHTML='<div class="whead"><span class="wtag">'+meta.tag+'</span><h2>'+meta.name+'</h2>'+(locked?'<span class="pro-badge">Pro</span>':'')+'<span class="wdesc">'+meta.desc+'</span></div>';
+    var grid=document.createElement("div");grid.className="days";
+    days.forEach(function(p){
+      var el=document.createElement("article");
+      if(locked){el.className="locked-day";el.innerHTML='<span>Day '+p.n+'</span><span>'+p.date+(p.post?' · Pro content':' · rest')+'</span>';grid.appendChild(el);return}
+      if(!p.post){el.className="rest";el.innerHTML='<span>Day '+p.n+'</span><span>'+p.date+' · rest</span>';grid.appendChild(el);return}
+      el.className="day"+(done[p.n]?" done":"");
+      el.innerHTML='<div class="dtop"><span class="dnum">Day '+p.n+'</span><span class="ddate">'+p.date+'</span></div>'+
+        '<span class="fmt"></span><h3></h3><p class="hook"></p><p class="cta"><b>Action:</b> </p>'+
+        '<div class="row"><label class="chk"><input type="checkbox" '+(done[p.n]?"checked":"")+'> Posted</label><button type="button" class="ghost small">Copy</button></div>';
+      el.querySelector(".fmt").textContent=p.fmt;
+      el.querySelector("h3").textContent=p.title;
+      el.querySelector(".hook").textContent="“"+p.hook+"”";
+      el.querySelector(".cta").appendChild(document.createTextNode(p.cta));
+      el.querySelector("input").addEventListener("change",function(e){var d=load();if(e.target.checked)d[p.n]=1;else delete d[p.n];save(d);el.classList.toggle("done",e.target.checked);progress(totalPosts)});
+      el.querySelector("button").addEventListener("click",function(e){copy(dayText(p),e.target)});
+      grid.appendChild(el);
+    });
+    sec.appendChild(grid);out.appendChild(sec);
+  }
+  progress(totalPosts);
+}
+function progress(total){
+  var d=load(),c=plan.filter(function(p){return p.post&&d[p.n]}).length;
+  document.getElementById("prog").textContent=c+" / "+total+" posted";
+  document.getElementById("fill").style.width=(total?c/total*100:0)+"%";
+}
+document.getElementById("start").value=iso(nextMonday());
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();build();document.getElementById("msg").textContent="Plan generated."});
+document.getElementById("copyAll").addEventListener("click",function(e){
+  if(!plan.length)build();
+  copy(plan.filter(function(p){return p.post&&(isPro||p.week<FREE_WEEKS)}).map(dayText).join("\n\n"),e.target);
+});
+build();
+})();
+</script>
+</body></html>
+
+</body></html>
